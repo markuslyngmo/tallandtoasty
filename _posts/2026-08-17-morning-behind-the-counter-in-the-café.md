@@ -20,7 +20,7 @@ The time is 04:50, and the alarm is blaring in my face although I already opened
 * 06:57 - open the doors
 * 07:00 - first guest arrives
 
-When that door unlocks, the real day begins. The smell of the first batch of espresso that comes from the grinder makes every receptors in my brain fire at once. Every day my usuals come through the door. I am so glad to see them. Not to be narcissistic, but sometimes you can feel like a small celebrity in your area because you are the "local baker." It makes me smile. 
+When that door unlocks, the real day begins. The smell of the first batch of espresso that comes from the grinder makes every receptor in my brain fire at once. Every day my usuals come through the door. I am so glad to see them. Not to be narcissistic, but sometimes you can feel like a small celebrity in your area because you are the "local baker." It makes me smile. 
 
 I continue making sandwiches for the day and start planning in my head what my staff needs to prioritize.
 

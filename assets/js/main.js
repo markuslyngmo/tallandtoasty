@@ -9,10 +9,20 @@
     if (e.persisted) document.documentElement.classList.remove("page-leaving");
   });
 
+  /* ---------- Storage that survives being blocked ---------- */
+  // With site data blocked, touching localStorage throws. Unguarded, that stops
+  // this whole file and leaves every .reveal block on the page invisible.
+  function readStore(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* not remembered, still works */ }
+  }
+
   /* ---------- Theme toggle ---------- */
   var root = document.documentElement;
   var toggle = document.querySelector(".theme-toggle");
-  var stored = localStorage.getItem("tt-theme");
+  var stored = readStore("tt-theme");
   if (stored) root.setAttribute("data-theme", stored);
 
   function currentIsDark() {
@@ -31,7 +41,7 @@
     toggle.addEventListener("click", function () {
       var next = currentIsDark() ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      localStorage.setItem("tt-theme", next);
+      writeStore("tt-theme", next);
       paintToggle();
       playSound("switch");
     });
@@ -66,12 +76,21 @@
   revealEls.forEach(function (el, i) {
     el.style.transitionDelay = (i % 6) * 70 + "ms";
   });
+  function reveal(el) {
+    el.classList.add("in-view");
+    // Once it has faded in, hand the element back to its own CSS. The reveal rules
+    // would otherwise override the hover effect on the cards.
+    setTimeout(function () {
+      el.classList.remove("reveal", "in-view");
+      el.style.transitionDelay = "";
+    }, 1100);
+  }
   if ("IntersectionObserver" in window && revealEls.length) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
+            reveal(entry.target);
             io.unobserve(entry.target);
           }
         });
@@ -80,7 +99,7 @@
     );
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add("in-view"); });
+    revealEls.forEach(reveal);
   }
 
   /* ---------- Back to top ---------- */
@@ -160,7 +179,7 @@
 
   /* ---------- Sound engine (synthesized, no audio files) ---------- */
   var soundToggle = document.querySelector(".sound-toggle");
-  var soundMuted = localStorage.getItem("tt-sound") === "off";
+  var soundMuted = readStore("tt-sound") === "off";
   var audioCtx = null;
 
   function ensureAudioCtx() {
@@ -260,7 +279,7 @@
     soundToggle.addEventListener("click", function () {
       var turningOn = soundMuted;
       soundMuted = !soundMuted;
-      localStorage.setItem("tt-sound", soundMuted ? "off" : "on");
+      writeStore("tt-sound", soundMuted ? "off" : "on");
       paintSoundToggle();
       // Always audible, even when muting — it's the direct confirmation for this button.
       playRaw(turningOn ? "toggle-on" : "toggle-off");
@@ -303,6 +322,8 @@
     var brandHref = brand.getAttribute("href");
     var clicks = 0, clickTimer = null, navTimer = null;
     brand.addEventListener("click", function (e) {
+      // Leave "open in new tab" clicks to the browser.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       clicks++;
       clearTimeout(clickTimer);

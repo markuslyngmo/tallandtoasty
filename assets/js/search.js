@@ -12,9 +12,12 @@
 
   var posts = null;
   var loading = false;
+  var lastFocus = null;
 
-  function loadPosts(then) {
-    if (posts) { then(); return; }
+  // Always searches for what is in the box when the posts arrive, so text typed
+  // while they are still loading isn't lost.
+  function loadPosts() {
+    if (posts) { runSearch(input.value); return; }
     if (loading) return;
     loading = true;
     fetch("/search.json")
@@ -22,18 +25,20 @@
       .then(function (data) {
         posts = data;
         loading = false;
-        then();
+        runSearch(input.value);
       })
       .catch(function () {
         loading = false;
+        hintEl.hidden = false;
         hintEl.textContent = "Search is unavailable right now. Try again in a bit.";
       });
   }
 
   function openSearch() {
+    lastFocus = document.activeElement;
     overlay.hidden = false;
     document.body.classList.add("search-open-lock");
-    loadPosts(function () {});
+    loadPosts();
     input.focus();
     if (window.ttPlaySound) window.ttPlaySound("search");
   }
@@ -41,6 +46,7 @@
   function closeSearch() {
     overlay.hidden = true;
     document.body.classList.remove("search-open-lock");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   function escapeHtml(str) {
@@ -91,7 +97,6 @@
 
   function runSearch(q) {
     q = q.trim().toLowerCase();
-    if (!posts) { render([], q); return; }
     if (!q) { render([], q); return; }
     var matches = posts
       .map(function (post) { return { post: post, s: score(post, q) }; })
@@ -108,9 +113,7 @@
     btn.addEventListener("click", closeSearch);
   });
 
-  input.addEventListener("input", function () {
-    loadPosts(function () { runSearch(input.value); });
-  });
+  input.addEventListener("input", loadPosts);
 
   document.addEventListener("keydown", function (e) {
     if (!overlay.hidden && e.key === "Escape") {

@@ -27,7 +27,8 @@
     // so a slug like "…-in-the-café" has to be folded to plain ASCII first.
     var counterKey = slug.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9_.-]/g, "-");
     var toastedKey = "tt-toast-" + slug;
-    var toasted = localStorage.getItem(toastedKey) === "1";
+    var toasted = false;
+    try { toasted = localStorage.getItem(toastedKey) === "1"; } catch (e) { /* storage blocked */ }
     var count = null;
 
     function paint() {
@@ -49,7 +50,7 @@
     btn.addEventListener("click", function () {
       if (toasted) return;
       toasted = true;
-      localStorage.setItem(toastedKey, "1");
+      try { localStorage.setItem(toastedKey, "1"); } catch (e) { /* storage blocked */ }
       paint();
       burstConfetti(btn);
 

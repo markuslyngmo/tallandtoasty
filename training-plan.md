@@ -4,7 +4,7 @@ title: "Training Plan"
 permalink: /training-plan/
 description: "Markus's body recomposition and longevity plan: Norwegian 4x4 intervals, Zone 2 running, strength days and sauna recovery."
 ---
-# 🏋️Training Plan
+# 🏋️ Training Plan
 
 ## Body Recomposition & Longevity Plan
 
@@ -84,7 +84,7 @@ The plan is supported by a Mediterranean diet with a daily intake of ~2350 kcal.
 
 ## Your Supplements: Product-Specific Optimization
 
-## 💊 Supplement Adjustments
+### 💊 Supplement Adjustments
 
 - **Omega-3:** Supports mood and reduces systemic inflammation.
 - **Magnesium:** Essential for vitamin D conversion and good sleep.

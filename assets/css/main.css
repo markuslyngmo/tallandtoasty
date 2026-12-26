@@ -67,7 +67,9 @@
 
 /* ---------- Page transitions ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  main { animation: page-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* "backwards", not "both": a transform that stays on <main> after the animation
+     pins the fixed reading-progress bar to the page instead of the screen. */
+  main { animation: page-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 }
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(12px); }
@@ -87,12 +89,13 @@ html.page-leaving body { animation: page-exit 0.16s ease forwards; }
   font-size: 1.6rem;
   z-index: 40;
   pointer-events: none;
+  transform: scaleX(-1); /* the emoji faces left, but walks right */
   animation: giraffe-walk 9s linear forwards;
 }
 @keyframes giraffe-walk { from { left: -50px; } to { left: 100vw; } }
 
 /* ---------- Base ---------- */
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; /* clear the sticky header */ }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.page-leaving body { animation: none; }
@@ -534,7 +537,7 @@ code { font-family: var(--font-mono); background: var(--bg-deep); padding: 0.15e
 
 /* scroll reveal: only hide things when JavaScript is there to show them again */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.js .reveal.in-view { opacity: 1; transform: translateY(0); }
+.js .reveal.in-view { opacity: 1; transform: none; }
 
 /* ---------- Content sheet ---------- */
 .page-frame {
@@ -606,6 +609,17 @@ code { font-family: var(--font-mono); background: var(--bg-deep); padding: 0.15e
 
 /* ---------- Run map ---------- */
 #run-map { height: 480px; width: 100%; margin-top: 24px; border: 2px solid var(--text); background: var(--bg-deep); }
+.run-map-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 18px;
+  padding: 0 4px;
+  background: var(--track);
+  color: var(--track-ink);
+  font: 600 11px/18px var(--font-mono);
+}
+.run-map-runs { margin: 6px 0 0; padding-left: 18px; }
 .run-map-marker { font-size: 22px; line-height: 28px; text-align: center; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
 .leaflet-popup-content-wrapper { border-radius: 2px; font-family: var(--font-body); }
 .leaflet-popup-content a { color: #B5361F; font-weight: 700; }
@@ -658,9 +672,9 @@ ul.blog-posts time { min-width: 100px; }
 .year-post-list a:hover, ul.blog-posts a:hover { color: var(--accent); background: none; text-decoration: underline; }
 
 /* ---------- Post ---------- */
-.progress-track { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: var(--bg-deep); z-index: 100; }
+.progress-track { position: fixed; top: 0; left: 0; right: 0; height: 6px; background: var(--bg-deep); z-index: 100; pointer-events: none; }
 .progress-track .fill { height: 100%; width: 0%; background: var(--lanes); transition: width 0.1s linear; }
-.progress-track .runner { position: absolute; top: -12px; left: 0%; font-size: 1.3rem; transform: translateX(-50%) scaleX(-1); transition: left 0.1s linear; }
+.progress-track .runner { position: absolute; top: 2px; left: 0%; font-size: 1.3rem; line-height: 1; transform: translateX(-50%) scaleX(-1); transition: left 0.1s linear; }
 
 .post-meta {
   font-family: var(--font-mono);
@@ -794,7 +808,7 @@ ul.blog-posts time { min-width: 100px; }
 .back-to-top:active { transform: translate(3px, 3px); box-shadow: none; }
 
 /* ---------- Konami stampede ---------- */
-.stampede { position: fixed; bottom: 0; left: -10%; font-size: 2.4rem; z-index: 9998; animation: stampede-run 3.2s linear forwards; pointer-events: none; }
+.stampede { position: fixed; bottom: 0; left: -10%; font-size: 2.4rem; z-index: 9998; transform: scaleX(-1); animation: stampede-run 3.2s linear forwards; pointer-events: none; }
 @keyframes stampede-run { from { left: -10%; } to { left: 110%; } }
 .stampede-banner {
   position: fixed;
@@ -817,7 +831,7 @@ ul.blog-posts time { min-width: 100px; }
 /* ---------- 404 ---------- */
 .notfound { max-width: 620px; margin: 90px auto; text-align: center; padding: 0 24px; }
 .notfound .wander { font-size: 5rem; display: inline-block; animation: wander 4s ease-in-out infinite; }
-@keyframes wander { 0%,100% { transform: translateX(0) scaleX(1); } 45% { transform: translateX(30px) scaleX(1); } 50% { transform: translateX(30px) scaleX(-1); } 95% { transform: translateX(-30px) scaleX(-1); } 100% { transform: translateX(-30px) scaleX(-1); } }
+@keyframes wander { 0%, 100% { transform: translateX(-30px) scaleX(-1); } 45% { transform: translateX(30px) scaleX(-1); } 50% { transform: translateX(30px) scaleX(1); } 95% { transform: translateX(-30px) scaleX(1); } }
 
 /* ---------- About ---------- */
 .content-wrap { max-width: var(--wide-width); margin: 0 auto; padding: 48px 24px 60px; }
@@ -901,14 +915,19 @@ ul.blog-posts time { min-width: 100px; }
 .about-explore-grid span { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 400; color: var(--text-dim); }
 .about-explore-grid a:hover span, .about-explore-grid a:focus-visible span { color: #211C18; }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 640px) {
-  .nav-bar { flex-wrap: wrap; padding: 10px 16px; }
+/* ---------- Small tablets: one About column, nav links on their own row ---------- */
+@media (max-width: 760px) {
+  .nav-bar { flex-wrap: wrap; }
   .nav-links { order: 3; width: 100%; justify-content: center; }
-  .brand { font-size: 1.35rem; }
-  .page-frame { margin: 24px 12px 44px; padding: 34px 20px 28px; }
   .about-grid { grid-template-columns: 1fr; }
   .about-card.span-2 { grid-column: span 1; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .nav-bar { padding: 10px 16px; }
+  .brand { font-size: 1.35rem; }
+  .page-frame { margin: 24px 12px 44px; padding: 34px 20px 28px; }
   .dark-hero { padding-top: 40px; }
   .dark-hero-inner { flex-direction: column; align-items: flex-start; gap: 34px; padding-bottom: 48px; }
   .dark-hero-text { flex: none; }

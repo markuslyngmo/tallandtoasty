@@ -40,6 +40,6 @@ RUNNING!!
 
 ### **Setup**
 
-Check out [My Gear List](https://www.tallandtoasty.no/my-gear-list/)
+Check out [My Gear List](/my-gear-list/)
 
 *Updated monthly.*

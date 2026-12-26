@@ -24,8 +24,7 @@ HVORDAN BRUKE DENNE MALEN
 6. Valgfritt: behold training-stat-boksen hvis du har konkrete
    puls/sone-tall fra økta (se tipset om å koble poster til
    Training Plan-siden). Fjern den hvis ikke aktuelt.
-7. Slett HELE denne kommentarblokken (fra <!-- til -->) før du
-   publiserer.
+7. Slett HELE denne kommentarblokken før du publiserer.
 -->
 
 ![beskrivelse av bildet](/assets/images/blog/BILDENAVN.jpeg)
