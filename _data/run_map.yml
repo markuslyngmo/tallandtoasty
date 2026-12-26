@@ -1,6 +1,7 @@
-# One point per running post. lat/lng come from the real Strava start
-# point of that run. Add a new entry (with a real lat/lng) whenever a
-# new running post goes up, including travel runs in other cities.
+# One point per running post. lat/lng is roughly where the run started:
+# use a park, stadium or other landmark nearby, not an exact address.
+# Add a new entry whenever a new running post goes up, including travel
+# runs in other cities. St. Hanshaugen park is 59.9273, 10.7411.
 - lat: 59.92764
   lng: 10.699411
   title: "My first run club"
@@ -36,13 +37,13 @@
   title: "Tough 9.99K Fight"
   location: "Bislett Stadion, Oslo"
   url: /tough-9k-fight/
-- lat: 59.932459
-  lng: 10.741684
+- lat: 59.9273
+  lng: 10.7411
   title: "Early Saturday KM"
   location: "St. Hanshaugen, Oslo"
   url: /early-saturday-km/
-- lat: 59.932462
-  lng: 10.741685
+- lat: 59.9273
+  lng: 10.7411
   title: "5 AM Run"
   location: "St. Hanshaugen, Oslo"
   url: /5-am-run/
@@ -51,8 +52,8 @@
   title: "Testing the Zoom Fly 6"
   location: "Bislett Stadion, Oslo"
   url: /testing-the-zoom-fly-6/
-- lat: 59.93238
-  lng: 10.741449
+- lat: 59.9273
+  lng: 10.7411
   title: "Week 34: Wednesday Morning Run"
   location: "St. Hanshaugen, Oslo"
   url: /week-34-three-runs-one-package/

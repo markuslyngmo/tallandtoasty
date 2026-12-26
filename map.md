@@ -2,11 +2,11 @@
 layout: page
 title: "Run Map"
 permalink: /map/
-description: "Every run plotted at its real GPS start point. Click a pin to read the post about that run."
+description: "Every run plotted near where it started. Click a pin to read the post about that run."
 ---
 # 🗺️ Run Map
 
-Every pin is a real run, placed at its actual GPS start point. Click one to read the post about that run. Runs that started in the same spot share a pin.
+Every pin is a real run, placed near where it started. Click one to read the post about that run. Runs that started in the same spot share a pin.
 
 <div id="run-map"></div>
 

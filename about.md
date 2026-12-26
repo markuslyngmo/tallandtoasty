@@ -77,7 +77,7 @@ description: "Café owner, runner, and a kid who grew up in five different place
       <a href="{{ '/now/' | relative_url }}">📍 Now<span>What I'm up to lately</span></a>
       <a href="{{ '/training-plan/' | relative_url }}">🏋️ Training Plan<span>The actual weekly plan</span></a>
       <a href="{{ '/my-oslo-guide/' | relative_url }}">🏙️ My Oslo Guide<span>Cafés, saunas, runs</span></a>
-      <a href="{{ '/map/' | relative_url }}">🗺️ Run Map<span>Every run, real GPS</span></a>
+      <a href="{{ '/map/' | relative_url }}">🗺️ Run Map<span>Every run, on a map</span></a>
     </div>
   </div>
 </div>
