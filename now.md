@@ -12,7 +12,7 @@ Oslo, St. Hanshaugen.
 
 ### **Work**
 
-Running Baker Hansen Vogts gate (Lyngmo & Co AS). Also chairing the board at Eugeniesgate 22B, which turns out to require the same skill as running a bakery: staying calm when people are upset about bread or paint colors.
+Running Baker Hansen Vogts gate (Lyngmo & Co AS). Also chairing the board of my housing co-op, which turns out to require the same skill as running a bakery: staying calm when people are upset about bread or paint colors.
 
 ### **Personal**
 
